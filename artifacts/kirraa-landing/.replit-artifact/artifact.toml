@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Kirraa"
+description = "A landing page for Kirraa, a car rental agency management system, showcasing its capabilities and simple monthly or annual pricing."
+version = "1.0.0"
+id = "artifacts/kirraa-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19889
+
+[services.development]
+run = "pnpm --filter @workspace/kirraa-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kirraa-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kirraa-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19889"
+BASE_PATH = "/"
